@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copyright (C) 2022 joe <joe@thisisjoes.site>
+# Copyright (C) 2022,2026 joe <joe@thisisjoes.site>
 # SPDX-License-Identifier: GPL-3.0-only
 
 ValidateJSON() {
@@ -13,10 +13,11 @@ ValidateJSON() {
   local std_out
   local std_err
 
-  CatchStream std_out std_err jq --exit-status type <<<"$json" || {
-    Log error "Invalid JSON. jq returned message '$std_err'"
+  CatchStream std_out std_err jq --exit-status type <<< "$json" || {
+    Log error "Invalid JSON."
+    Log debug "jq returned message '$std_err'"
     return 1
   }
 
-  Log info "Got valid JSON, type '$std_out'"
+  Log debug "Got valid JSON, type '$std_out'"
 }
