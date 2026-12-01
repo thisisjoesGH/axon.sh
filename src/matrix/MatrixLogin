@@ -43,7 +43,10 @@ MatrixLogin() {
   local password
   [[ -n "${options[password_file]}" ]] && {
     local path="${options[password_file]}"
-    password="$(ReadFile "$path")"
+    password="$(ReadFile "$path")" || {
+      Log error "Failed to read password file."
+      return 1
+    }
   }
   [[ -n "$password" ]] || {
     while Read -s -r -p "password: " password; do
