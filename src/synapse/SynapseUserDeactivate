@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copyright (C) 2021-2023,2025,2026 joe <joe@thisisjoes.site>
+# Copyright (C) 2021,2022,2023,2025,2026 joe <joe@thisisjoes.site>
 # SPDX-License-Identifier: GPL-3.0-only
 
 SynapseUserDeactivate() {
@@ -26,7 +26,7 @@ SynapseUserDeactivate() {
   local -A options
   ParseOptions __SynapseUserDeactivate_args options || return 1
   # input
-  local username="${options[user]}"
+  local username="${options[user]:-}"
   [[ -n "$username" ]] || {
     Read -r -p "Username to deactivate: " username
   }
@@ -38,7 +38,7 @@ SynapseUserDeactivate() {
   Log debug "User ID is '$user_id'"
   PutArray path_params[user_id] "$user_id"
   Log debug "URL 'user_id' path param set to '${path_params[user_id]}'"
-  local erase_profile="${options[erase]}"
+  local erase_profile="${options[erase]:-}"
   [[ -n "$erase_profile" ]] || {
     local input
     Read -r -p "Erase user profile? (Y/n): " input

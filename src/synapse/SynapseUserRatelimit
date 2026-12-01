@@ -1,11 +1,11 @@
 #!/bin/bash
-# Copyright (C) 2022-2023,2025,2026 joe <joe@thisisjoes.site>
+# Copyright (C) 2022,2023,2025,2026 joe <joe@thisisjoes.site>
 # SPDX-License-Identifier: GPL-3.0-only
 
 SynapseUserRatelimit() {
   Log debug "Got args '$*'"
   local -n __SynapseUserRatelimit_args="$1"
-  case "${__SynapseUserRatelimit_args[0]}" in
+  case "${__SynapseUserRatelimit_args[0]:-}" in
     set)
       ShiftArray __SynapseUserRatelimit_args || return 1
       SynapseSetUserRatelimit __SynapseUserRatelimit_args || return 1
@@ -35,13 +35,11 @@ SynapseUserRatelimit() {
   local -A options
   ParseOptions __SynapseUserRatelimit_args options || return 1
   # ask for user if not passed
-  local user="${options[user]}"
+  local user="${options[user]:-}"
   [[ -n "$user" ]] || {
-    local input_user
-    Read -r -p "Username: " input_user
-    user="$input_user"
-    Log debug "User is '$user'"
+    Read -r -p "Username: " user
   }
+  Log debug "User is '$user'"
   local mxid="@${user}:${config[homeserver]}"
   PutArray path_params[user_id] "$mxid"
   Log debug "URL 'user_id' path param set to '${path_params[user_id]}'"
@@ -64,13 +62,13 @@ SynapseUserRatelimit() {
 
   # get key values
   local -a keys=(messages_per_second burst_count)
-  [[ -z "${options[keys]}" ]] || {
+  [[ -z "${options[keys]:-}" ]] || {
     Explode ',' "${options[keys]}" keys
   }
   local -A values
   ProcessResponse response[body] keys values || return 1
 
   local output="${response[body]}"
-  FormatOutput "${options[format]}" keys values output || return 1
+  FormatOutput "${options[format]:-}" keys values output || return 1
   printf '%s\n' "$output"
 }

@@ -6,7 +6,7 @@ MatrixResolveAlias() {
   Log debug "Got args '$*'"
 
   local -n __MatrixResolveAlias_args="$1"
-  case "${__MatrixResolveAlias_args[0]}" in
+  case "${__MatrixResolveAlias_args[0]:-}" in
     create)
       ShiftArray __MatrixResolveAlias_args || return 1
       MatrixCreateAlias __MatrixResolveAlias_args || return 1
@@ -32,13 +32,12 @@ MatrixResolveAlias() {
   local -A options
   ParseOptions __MatrixResolveAlias_args options
   # ask for alias if not passed
-  Log debug "Alias is ${options[alias]}"
-  [[ -n "${options[alias]}" ]] || {
-    local input_alias
-    Read -r -p "$(printf '%s' 'Alias to resolve:')" input_alias
-    options[alias]="$input_alias"
+  local alias="${options[alias]:-}"
+  [[ -n "$alias" ]] || {
+    Read -r -p "$(printf '%s' 'Alias to resolve:')" alias
   }
-  PutArray path_params[alias] "${options[alias]}"
+  PutArray path_params[alias] "$alias"
+  Log debug "Alias is ${path_params[alias]}"
 
   SetPathParameters path_params api[path]
 
@@ -57,13 +56,13 @@ MatrixResolveAlias() {
 
   # get key values
   local -a keys=(servers room_id)
-  [[ -z "${options[keys]}" ]] || {
+  [[ -z "${options[keys]:-}" ]] || {
     Explode ',' "${options[keys]}" keys
   }
   local -A values
   ProcessResponse response[body] keys values || return 1
 
   local output="${response[body]}"
-  FormatOutput "${options[format]}" keys values output || return 1
+  FormatOutput "${options[format]:-}" keys values output || return 1
   printf '%s\n' "$output"
 }

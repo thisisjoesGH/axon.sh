@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copyright (C) 2022-2023,2025,2026 joe <joe@thisisjoes.site>
+# Copyright (C) 2022,2023,2025,2026 joe <joe@thisisjoes.site>
 # SPDX-License-Identifier: GPL-3.0-only
 
 SynapseSetUserRatelimit() {
@@ -26,30 +26,27 @@ SynapseSetUserRatelimit() {
   local -A options
   ParseOptions __SynapseSetUserRatelimit_args options || return 1
   # input
-  [[ -n "${options[user]}" ]] || {
-    local input_user
-    Read -r -p "Username: " input_user
-    options[user]="$input_user"
-    Log debug "User is '$user'"
+  local user="${options[user]:-}"
+  [[ -n "$user" ]] || {
+    Read -r -p "Username: " user
   }
-  local mxid="@${options[user]}:${config[homeserver]}"
+  Log debug "User is '$user'"
+  local mxid="@${user}:${config[homeserver]}"
   PutArray path_params[user_id] "$mxid"
   Log debug "URL 'user_id' path param set to '${path_params[user_id]}'"
 
-  [[ -n "${options[messages_per_second]}" ]] || {
-    local input_messages_per_second
-    Read -r -p "Max messages per second: " input_messages_per_second
-    options[messages_per_second]="$input_messages_per_second"
+  local messages_per_second="${options[messages_per_second]:-}"
+  [[ -n "$messages_per_second" ]] || {
+    Read -r -p "Max messages per second: " messages_per_second
   }
-  PutArray body_params[messages_per_second] "${options[messages_per_second]}"
+  PutArray body_params[messages_per_second] "$messages_per_second"
   Log debug "Body 'messages_per_second' path param set to '${body_params[messages_per_second]}'"
 
-  [[ -n "${options[burst_count]}" ]] || {
-    local input_burst_count
-    Read -r -p "Burst count: " input_burst_count
-    options[burst_count]="$input_burst_count"
+  local burst_count="${options[burst_count]:-}"
+  [[ -n "$burst_count" ]] || {
+    Read -r -p "Burst count: " burst_count
   }
-  PutArray body_params[burst_count] "${options[burst_count]}"
+  PutArray body_params[burst_count] "$burst_count"
   Log debug "Body 'burst_count' path param set to '${body_params[burst_count]}'"
 
   SetPathParameters path_params api[path]
@@ -75,13 +72,13 @@ SynapseSetUserRatelimit() {
 
   # get key values
   local -a keys=(messages_per_second burst_count)
-  [[ -z "${options[keys]}" ]] || {
+  [[ -z "${options[keys]:-}" ]] || {
     Explode ',' "${options[keys]}" keys
   }
   local -A values
   ProcessResponse response[body] keys values || return 1
 
   local output="${response[body]}"
-  FormatOutput "${options[format]}" keys values output || return 1
+  FormatOutput "${options[format]:-}" keys values output || return 1
   printf '%s\n' "$output"
 }

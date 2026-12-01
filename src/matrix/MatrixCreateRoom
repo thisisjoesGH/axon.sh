@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copyright (C) 2022,2023,2025 joe <joe@thisisjoes.site>
+# Copyright (C) 2022,2023,2025,2026 joe <joe@thisisjoes.site>
 # SPDX-License-Identifier: GPL-3.0-only
 
 MatrixCreateRoom() {
@@ -21,19 +21,19 @@ MatrixCreateRoom() {
   ParseOptions __MatrixCreateRoom_args options
 
   # input
-  local room_name="${options[name]}"
+  local room_name="${options[name]:-}"
   [[ -n "$room_name" ]] || {
     Read -r -p "$(printf '%s' 'Room name:')" room_name
   }
   PutArray body_params[name] "$room_name"
 
-  local room_topic="${options[topic]}"
+  local room_topic="${options[topic]:-}"
   [[ -n "$room_topic" ]] || {
     Read -r -p "$(printf '%s' 'Room description:')" room_topic
   }
   PutArray body_params[topic] "$room_topic"
 
-  local room_preset="${options[preset]}"
+  local room_preset="${options[preset]:-}"
   [[ -n "$room_preset" ]] || {
     Read -r -p "$(printf '%s' "Room preset (Type 'help' for more info):")" room_preset
     [[ "$room_preset" == 'help' ]] && {
@@ -69,7 +69,7 @@ MatrixCreateRoom() {
       ;;
   esac
 
-  local federate="${options[federate]}"
+  local federate="${options[federate]:-}"
   [[ -n "$federate" ]] || {
     local input
     Read -r -p "$(printf '%s' 'Allow other homeservers to participate? (Y/n): ')" input
@@ -101,13 +101,13 @@ MatrixCreateRoom() {
   }
 
   local -a keys=(room_id)
-  [[ -z "${options[keys]}" ]] || {
+  [[ -z "${options[keys]:-}" ]] || {
     Explode ',' "${options[keys]}" keys
   }
   local -A values
   ProcessResponse response[body] keys values || return 1
 
   local output="${response[body]}"
-  FormatOutput "${options[format]}" keys values output || return 1
+  FormatOutput "${options[format]:-}" keys values output || return 1
   printf '%s\n' "$output"
 }

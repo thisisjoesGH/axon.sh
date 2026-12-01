@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copyright (C) 2022-2023,2025,2026 joe <joe@thisisjoes.site>
+# Copyright (C) 2022,2023,2025,2026 joe <joe@thisisjoes.site>
 # SPDX-License-Identifier: GPL-3.0-only
 
 SynapseDestinationReset() {
@@ -23,14 +23,12 @@ SynapseDestinationReset() {
   local -A options
   ParseOptions __SynapseDestinationReset_args options || return 1
   # input
-  [[ -n "${options[destination]}" ]] || {
-    local input_destination
-    Read -r -p "Destination: " input_destination
-    options[destination]="$input_destination"
+  local destination="${options[destination]:-}"
+  [[ -n "$destination" ]] || {
+    Read -r -p "Destination: " destination
   }
-  Log debug "Destination is '${options[destination]}'"
-  ValidateInput host "${options[destination]}" || return 1
-  PutArray path_params[destination] "${options[destination]}"
+  ValidateInput host "$destination" || return 1
+  PutArray path_params[destination] "$destination"
   Log debug "URL 'destination' path param set to '${path_params[destination]}'"
 
   SetPathParameters path_params api[path]

@@ -6,7 +6,7 @@ MatrixGetRoomVisibility() {
   Log debug "Got args '$*'"
 
   local -n __MatrixGetRoomVisibility_args="$1"
-  if [[ "${__MatrixGetRoomVisibility_args[0]}" == 'set' ]]; then
+  if [[ "${__MatrixGetRoomVisibility_args[0]:-}" == 'set' ]]; then
     ShiftArray __MatrixGetRoomVisibility_args || return 1
     MatrixSetRoomVisibility __MatrixGetRoomVisibility_args || return 1
     return 0
@@ -24,7 +24,7 @@ MatrixGetRoomVisibility() {
   local -A options
   ParseOptions __MatrixGetRoomVisibility_args options
   # ask for value if not passed
-  local room="${options[room]}"
+  local room="${options[room]:-}"
   [[ -n "$room" ]] || {
     Read -r -p "$(printf '%s' 'Room ID: ')" room
   }
@@ -55,13 +55,13 @@ MatrixGetRoomVisibility() {
   }
 
   local -a keys=(visibility)
-  [[ -z "${options[keys]}" ]] || {
+  [[ -z "${options[keys]:-}" ]] || {
     Explode ',' "${options[keys]}" keys
   }
   local -A values
   ProcessResponse response[body] keys values
 
   local output="${response[body]}"
-  FormatOutput "${options[format]}" keys values output || return 1
+  FormatOutput "${options[format]:-}" keys values output || return 1
   printf '%s\n' "$output"
 }

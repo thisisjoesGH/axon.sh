@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copyright (C) 2022-2023,2025,2026 joe <joe@thisisjoes.site>
+# Copyright (C) 2022,2023,2025,2026 joe <joe@thisisjoes.site>
 # SPDX-License-Identifier: GPL-3.0-only
 
 SynapseDestinationDetails() {
@@ -23,7 +23,7 @@ SynapseDestinationDetails() {
   local -A options
   ParseOptions __SynapseDestinationDetails_args options || return 1
   # input
-  local destination="${options[destination]}"
+  local destination="${options[destination]:-}"
   [[ -n "$destination" ]] || {
     Read -r -p "Destination: " destination
   }
@@ -50,25 +50,25 @@ SynapseDestinationDetails() {
 
   # get key values
   local -a keys=(destination failed failure_ts retry_last_ts retry_interval last_successful_stream_ordering)
-  [[ -z "${options[keys]}" ]] || {
+  [[ -z "${options[keys]:-}" ]] || {
     Explode ',' "${options[keys]}" keys
   }
   local -A values
   ProcessResponse response[body] keys values || return 1
-  if [[ "${values[failure_ts]}" != "null" ]]; then
+  if [[ "${values[failure_ts]:-null}" != "null" ]]; then
     Assert keys[failed] && values[failed]=true
     Assert values[retry_interval] && PutArray values[retry_interval] "$(ConvertIntervalMs "${values[retry_interval]}")"
     Assert values[failure_ts] && PutArray values[failure_ts] "$(ConvertUnixTimestampMs "${values[failure_ts]}")"
     Assert values[retry_last_ts] && PutArray values[retry_last_ts] "$(ConvertUnixTimestampMs "${values[retry_last_ts]}")"
   else
     Assert keys[failed] && values[failed]=false
-    [[ -n "${options[keys]}" ]] || {
+    [[ -n "${options[keys]:-}" ]] || {
       unset -v 'keys[2]' 'keys[3]' 'keys[4]' # retry_last_ts, retry_interval, failure_ts
       keys=(destination failed "${keys[@]:2}")
     }
   fi
 
   local output="${response[body]}"
-  FormatOutput "${options[format]}" keys values output || return 1
+  FormatOutput "${options[format]:-}" keys values output || return 1
   printf '%s\n' "$output"
 }

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copyright (C) 2021,2022,2023,2024,2025 joe <joe@thisisjoes.site>
+# Copyright (C) 2021,2022,2023,2024,2025.2026 joe <joe@thisisjoes.site>
 # SPDX-License-Identifier: GPL-3.0-only
 
 Request() {
@@ -8,15 +8,15 @@ Request() {
   Assert __Request_parameters HASH
   local method="${__Request_parameters[method]}"
   local path="${__Request_parameters[path]}"
-  local data="${__Request_parameters[data]}"
-  local host="${__Request_parameters[host]}"
-  local auth="${__Request_parameters[auth]}"
-  local redirect="${__Request_parameters[redirect]}"
-  local -A headers="${__Request_parameters[headers]}"
+  local data="${__Request_parameters[data]:-}"
+  local host="${__Request_parameters[host]:-}"
+  local auth="${__Request_parameters[auth]:-}"
+  local redirect="${__Request_parameters[redirect]:-}"
+  local -A headers="${__Request_parameters[headers]:-}"
   local -n __Request_response="$2"
   Assert __Request_response HASH
   local scheme="${config[scheme]}"
-  local port="${__Request_parameters[port]}"
+  local port="${__Request_parameters[port]:-}"
 
   # check for required parameters
   local required_parameters=('method' 'path')
@@ -87,20 +87,20 @@ Request() {
   local std_out
   local std_err
   CatchStream std_out std_err curl --request "$method" \
-                                   ${data:+--data "$data"} \
-                                   ${redirect_arg:+"$redirect_arg"} \
-                                   "${header_arg[@]}" \
-                                   ${auth_header:+--header "$auth_header"} \
-                                   --user-agent "${projectName}/${projectVersion}" \
-                                   --write-out "${field_separator}%{header_json}${field_separator}%{response_code}${field_separator}" \
-                                   --silent \
-                                   --show-error \
-                                   --connect-timeout 15 \
-                                   --max-time 300 \
-                                   -- "$uri"
+    ${data:+--data "$data"} \
+    ${redirect_arg:+"$redirect_arg"} \
+    "${header_arg[@]}" \
+    ${auth_header:+--header "$auth_header"} \
+    --user-agent "${projectName}/${projectVersion}" \
+    --write-out "${field_separator}%{header_json}${field_separator}%{response_code}${field_separator}" \
+    --silent \
+    --show-error \
+    --connect-timeout 15 \
+    --max-time 300 \
+    -- "$uri"
 
   local return_code="$?"
-  if (( "$return_code" > 0 )); then
+  if (("$return_code" > 0)); then
     Log error "Curl failed with message '$std_err'"
     return 1
   fi
@@ -115,7 +115,7 @@ Request() {
   while read -r -d $'\t' part; do
     Log trace "Part is '$part'."
     response_data+=("$part")
-  done <<<"$std_out"
+  done <<< "$std_out"
   local body="${response_data[0]}"
   local header_json="${response_data[1]}"
   local status_code="${response_data[2]}"

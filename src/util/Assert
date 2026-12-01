@@ -19,9 +19,16 @@ Assert() {
       GetType "$varbase" type
       if [[ "$type" =~ (ARRAY|HASH) && "$varbase" != "$variable_name" ]]; then
         Log debug "Type is '$type'."
+        shopt -qo nounset && {
+          local nounset='true'
+          set +o nounset
+        }
         if [[ -v "$variable_name" ]]; then
           declared='true'
         fi
+        [[ "$nounset" == 'true' ]] && {
+          set -o nounset
+        }
       else
         if declare -p "$variable_name" &> /dev/null; then
           declared='true'

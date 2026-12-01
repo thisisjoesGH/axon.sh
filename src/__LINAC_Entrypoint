@@ -32,6 +32,8 @@ __LINAC_Entrypoint() {
   fi
 }
 
+set -o nounset
+
 trap Exit SIGINT SIGQUIT SIGTERM
 
 __LINAC_Entrypoint "$@"

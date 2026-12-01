@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copyright (C) 2022-2023,2025,2026 joe <joe@thisisjoes.site>
+# Copyright (C) 2022,2023,2025,2026 joe <joe@thisisjoes.site>
 # SPDX-License-Identifier: GPL-3.0-only
 
 SynapseEventReportsDelete() {
@@ -23,7 +23,7 @@ SynapseEventReportsDelete() {
   local -A options
   ParseOptions __SynapseEventReportsDelete_args options || return 1
   # ask for report ID if not passed
-  local report_id="${options[id]}"
+  local report_id="${options[id]:-}"
   [[ -n "$report_id" ]] || {
     local input_report_id
     Read -r -p "Report ID to delete: " input_report_id

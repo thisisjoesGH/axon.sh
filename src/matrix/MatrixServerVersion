@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copyright (C) 2024,2025 joe <joe@thisisjoes.site>
+# Copyright (C) 2024,2025,2026 joe <joe@thisisjoes.site>
 # SPDX-License-Identifier: GPL-3.0-only
 
 MatrixServerVersion() {
@@ -13,13 +13,11 @@ MatrixServerVersion() {
   local -A options
   ParseOptions __MatrixServerVersion_args options || return 1
   # ask for server if not passed
-  local destination="${options[destination]}"
+  local destination="${options[destination]:-}"
   [[ -n "$destination" ]] || {
-    local input_server
     Read -r -p "Destination: " destination
   }
   ValidateInput host "$destination" || return 1
-
   Log info "Getting server version for '$destination'"
 
   local homeserver
@@ -54,13 +52,13 @@ MatrixServerVersion() {
 
   # get key values
   local -a keys=(server.name server.version)
-  [[ -z "${options[keys]}" ]] || {
+  [[ -z "${options[keys]:-}" ]] || {
     Explode ',' "${options[keys]}" keys
   }
   local -A values
   ProcessResponse response[body] keys values || return 1
 
   local output="${response[body]}"
-  FormatOutput "${options[format]}" keys values output || return 1
+  FormatOutput "${options[format]:-}" keys values output || return 1
   printf '%s\n' "$output"
 }

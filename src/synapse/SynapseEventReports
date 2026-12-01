@@ -1,12 +1,12 @@
 #!/bin/bash
-# Copyright (C) 2022-2023,2025 joe <joe@thisisjoes.site>
+# Copyright (C) 2022,2023,2025,2026 joe <joe@thisisjoes.site>
 # SPDX-License-Identifier: GPL-3.0-only
 
 SynapseEventReports() {
   Log debug "Got args '$*'"
 
   local -n __SynapseEventReports_args="$1"
-  case "${__SynapseEventReports_args[0]}" in
+  case "${__SynapseEventReports_args[0]:-}" in
     details)
       ShiftArray __SynapseEventReports_args || return 1
       SynapseEventReportsDetails __SynapseEventReports_args || return 1
@@ -37,7 +37,7 @@ SynapseEventReports() {
   ParseOptions __SynapseEventReports_args options
 
   # ask for limit if not passed
-  local limit="${options[limit]}"
+  local limit="${options[limit]:-}"
   [[ -n "$limit" ]] || {
     local input_limit
     Read -r -p "Maximum reports to return at once: " input_limit
@@ -48,7 +48,7 @@ SynapseEventReports() {
   Log debug "Limit is '${query_params[limit]}'"
 
   # use default `from` value if not passed
-  local from="${options[from]}"
+  local from="${options[from]:-}"
   [[ -n "$from" ]] && {
     ValidateInput integer "$from" || return 1
     PutArray query_params[from] "$from"
@@ -73,7 +73,7 @@ SynapseEventReports() {
 
   # get the values for the keys we are interested in
   local -a keys=(event_reports total next_token)
-  [[ -z "${options[keys]}" ]] || {
+  [[ -z "${options[keys]:-}" ]] || {
     Explode ',' "${options[keys]}" keys
   }
   local -A values
@@ -91,7 +91,7 @@ SynapseEventReports() {
   # output
   output="${response[body]}"
   Log debug "Next token is '$next_token'"
-  FormatOutput "${options[format]}" keys values output
+  FormatOutput "${options[format]:-}" keys values output
   printf '%s\n' "$output"
 
   # paginate if necessary
@@ -99,8 +99,8 @@ SynapseEventReports() {
     local -a args=(
       "limit=$limit"
       "from=$next_token"
-      "format=${options[format]}"
-      "keys=${options[keys]}"
+      "format=${options[format]:-}"
+      "keys=${options[keys]:-}"
     )
     Paginate args
   fi

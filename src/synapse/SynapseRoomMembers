@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copyright (C) 2022-2023,2025,2026 joe <joe@thisisjoes.site>
+# Copyright (C) 2022,2023,2025,2026 joe <joe@thisisjoes.site>
 # SPDX-License-Identifier: GPL-3.0-only
 
 SynapseRoomMembers() {
@@ -22,7 +22,7 @@ SynapseRoomMembers() {
   local -A options
   ParseOptions __SynapseRoomMembers_args options || return 1
   # input
-  local room="${options[room]:-${options[id]}}"
+  local room="${options[room]:-${options[id]:-}}"
   [[ -n "$room" ]] || {
     Read -r -p "Room: " room
   }
@@ -56,10 +56,10 @@ SynapseRoomMembers() {
   }
 
   local -a keys=(members total)
-  [[ -z "${options[keys]}" ]] || {
+  [[ -z "${options[keys]:-}" ]] || {
     Explode ',' "${options[keys]}" keys
   }
-  local homeserver="${options[homeserver]}"
+  local homeserver="${options[homeserver]:-}"
   [[ -n "$homeserver" ]] && {
     ValidateInput host "$homeserver" || return 1
     local -a filters=(
@@ -73,6 +73,6 @@ SynapseRoomMembers() {
   ProcessResponse response[body] keys values
 
   local output="${response[body]}"
-  FormatOutput "${options[format]}" keys values output
+  FormatOutput "${options[format]:-}" keys values output
   printf '%s\n' "$output"
 }

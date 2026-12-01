@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copyright (C) 2022-2023,2025,2026 joe <joe@thisisjoes.site>
+# Copyright (C) 2022,2023,2025,2026 joe <joe@thisisjoes.site>
 # SPDX-License-Identifier: GPL-3.0-only
 
 SynapseEventReportsDetails() {
@@ -23,7 +23,7 @@ SynapseEventReportsDetails() {
   local -A options
   ParseOptions __SynapseEventReportsDetails_args options || return 1
   # ask for report ID if not passed
-  local report_id="${options[id]}"
+  local report_id="${options[id]:-}"
   [[ -n "$report_id" ]] || {
     local input_report_id
     Read -r -p "Report ID: " input_report_id
@@ -51,13 +51,13 @@ SynapseEventReportsDetails() {
 
   # get the values for the keys we are interested in
   local -a keys=(id user_id event_id event_json)
-  [[ -z "${options[keys]}" ]] || {
+  [[ -z "${options[keys]:-}" ]] || {
     Explode ',' "${options[keys]}" keys
   }
   local -A values
   ProcessResponse response[body] keys values || return 1
 
   local output="${response[body]}"
-  FormatOutput "${options[format]}" keys values output || return 1
+  FormatOutput "${options[format]:-}" keys values output || return 1
   printf '%s\n' "$output"
 }

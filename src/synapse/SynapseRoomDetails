@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copyright (C) 2022-2023,2025,2026 joe <joe@thisisjoes.site>
+# Copyright (C) 2022,2023,2025,2026 joe <joe@thisisjoes.site>
 # SPDX-License-Identifier: GPL-3.0-only
 #
 # function: Returns details about a room
@@ -25,7 +25,7 @@ SynapseRoomDetails() {
   local -A options
   ParseOptions __SynapseRoomDetails_args options || return 1
   # input
-  local room="${options[room]:-${options[id]}}"
+  local room="${options[room]:-${options[id]:-}}"
   [[ -n "$room" ]] || {
     Read -r -p "Room: " room
   }
@@ -60,13 +60,13 @@ SynapseRoomDetails() {
 
   # get key values
   local -a keys=(room_id room_type name avatar topic canonical_alias joined_members joined_local_members joined_local_devices version creator encryption federatable public join_rules guest_access history_visibility state_events forgotten)
-  [[ -z "${options[keys]}" ]] || {
+  [[ -z "${options[keys]:-}" ]] || {
     Explode ',' "${options[keys]}" keys
   }
   local -A values
   ProcessResponse response[body] keys values || return 1
 
   local output="${response[body]}"
-  FormatOutput "${options[format]}" keys values output || return 1
+  FormatOutput "${options[format]:-}" keys values output || return 1
   printf '%s\n' "$output"
 }

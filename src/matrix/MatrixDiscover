@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copyright (C) 2025 joe <joe@thisisjoes.site>
+# Copyright (C) 2025,2026 joe <joe@thisisjoes.site>
 # SPDX-License-Identifier: GPL-3.0-only
 
 MatrixDiscover() {
@@ -8,7 +8,7 @@ MatrixDiscover() {
   local -n __MatrixDiscover_args="$1"
   local -A options
   ParseOptions __MatrixDiscover_args options
-  local destination="${options[destination]}"
+  local destination="${options[destination]:-}"
   [[ -n "$destination" ]] || {
     Read -r -p "Server name: " destination
   }
@@ -21,11 +21,11 @@ MatrixDiscover() {
   }
 
   local -a keys=(base_url)
-  [[ -z "${options[keys]}" ]] || {
+  [[ -z "${options[keys]:-}" ]] || {
     Explode ',' "${options[keys]}" keys
   }
   local -A values=([base_url]="$base_url")
   local output="$base_url"
-  FormatOutput "${options[format]}" keys values output || return 1
+  FormatOutput "${options[format]:-}" keys values output || return 1
   printf '%s\n' "$output"
 }

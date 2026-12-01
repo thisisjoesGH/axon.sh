@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copyright (C) 2022-2023,2025 joe <joe@thisisjoes.site>
+# Copyright (C) 2022,2023,2025,2026 joe <joe@thisisjoes.site>
 # SPDX-License-Identifier: GPL-3.0-only
 
 SynapseDestinationList() {
@@ -24,14 +24,14 @@ SynapseDestinationList() {
   local -A options
   ParseOptions __SynapseDestinationList_args options
 
-  local limit="${options[limit]}"
+  local limit="${options[limit]:-}"
   [[ -n "$limit" ]] && {
     ValidateInput integer "$limit" || return 1
     PutArray query_params[limit] "$limit"
   }
   Log debug "Limit is '${query_params[limit]}'"
 
-  local from="${options[from]}"
+  local from="${options[from]:-}"
   [[ -n "$from" ]] && {
     ValidateInput integer "$from" || return 1
     PutArray query_params[from] "$from"
@@ -56,7 +56,7 @@ SynapseDestinationList() {
 
   # get the values for the keys we are interested in
   local -a keys=(destinations total next_token)
-  [[ -z "${options[keys]}" ]] || {
+  [[ -z "${options[keys]:-}" ]] || {
     Explode ',' "${options[keys]}" keys
   }
   local -A values
@@ -74,7 +74,7 @@ SynapseDestinationList() {
   # output
   output="${response[body]}"
   Log debug "Next token is '$next_token'"
-  FormatOutput "${options[format]}" keys values output
+  FormatOutput "${options[format]:-}" keys values output
   printf '%s\n' "$output"
 
   # paginate if necessary
@@ -83,8 +83,8 @@ SynapseDestinationList() {
       "destination=$destination"
       "limit=$limit"
       "from=$next_token"
-      "format=${options[format]}"
-      "keys=${options[keys]}"
+      "format=${options[format]:-}"
+      "keys=${options[keys]:-}"
     )
     Paginate args
   fi

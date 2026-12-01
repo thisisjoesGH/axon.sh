@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copyright (C) 2022-2023,2025,2026 joe <joe@thisisjoes.site>
+# Copyright (C) 2022,2023,2025,2026 joe <joe@thisisjoes.site>
 # SPDX-License-Identifier: GPL-3.0-only
 
 SynapseDeleteUserRatelimit() {
@@ -23,12 +23,12 @@ SynapseDeleteUserRatelimit() {
   local -A options
   ParseOptions __SynapseDeleteUserRatelimit_args options || return 1
   # ask for username if not passed
-  [[ -n "${options[user]}" ]] || {
-    Read -r -p "Username: " input_user
-    options[user]="$input_user"
-    Log debug "Username is '${options[user]}'"
+  local username="${options[user]:-}"
+  [[ -n "$username" ]] || {
+    Read -r -p "Username: " username
   }
-  local mxid="@${options[user]}:${config[homeserver]}"
+  Log debug "Username is '$username'"
+  local mxid="@${username}:${config[homeserver]}"
   PutArray path_params[user_id] "$mxid"
   Log debug "URL 'user_id' path param set to '${path_params[user_id]}'"
 

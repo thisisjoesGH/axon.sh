@@ -1,11 +1,11 @@
 #!/bin/bash
-# Copyright (C) 2022-2023,2025,2026 joe <joe@thisisjoes.site>
+# Copyright (C) 2022,2023,2025,2026 joe <joe@thisisjoes.site>
 # SPDX-License-Identifier: GPL-3.0-only
 
 SynapseDeleteRoom() {
   Log debug "Got args '$*'"
   local -n __SynapseDeleteRoom_args="$1"
-  if [[ "${__SynapseDeleteRoom_args[0]}" = "status" ]]; then
+  if [[ "${__SynapseDeleteRoom_args[0]:-}" = "status" ]]; then
     ShiftArray __SynapseDeleteRoom_args
     SynapseDeleteRoomStatus __SynapseDeleteRoom_args || return 1
     return 0
@@ -31,7 +31,7 @@ SynapseDeleteRoom() {
   local -A options
   ParseOptions __SynapseDeleteRoom_args options || return 1
   # input
-  local room="${options[room]}"
+  local room="${options[room]:-}"
   [[ -n "$room" ]] || {
     Read -r -p "Room: " room
   }
@@ -46,7 +46,7 @@ SynapseDeleteRoom() {
   PutArray path_params[room_id] "$room"
   Log debug "URL 'room_id' path param set to '${path_params[room_id]}'"
 
-  local block="${options[block]}"
+  local block="${options[block]:-}"
   [[ -n "$block" ]] || {
     local input_block_joins
     Read -r -p "Block users from rejoining the room? (y/N): " input_block_joins
@@ -58,7 +58,7 @@ SynapseDeleteRoom() {
   ValidateInput boolean "$block" || return 1
   PutArray body_params[block] "$block"
 
-  local purge="${options[purge]}"
+  local purge="${options[purge]:-}"
   [[ -n "$purge" ]] || {
     local input_purge
     Read -r -p "Purge all events? (y/N): " input_purge
@@ -70,7 +70,7 @@ SynapseDeleteRoom() {
   ValidateInput boolean "$purge" || return 1
   PutArray body_params[purge] "$purge"
 
-  local migrate="${options[migrate]}"
+  local migrate="${options[migrate]:-}"
   [[ -n "$migrate" ]] || {
     local input_migrate
     Read -r -p "Migrate users to new room? (y/N): " input_migrate
@@ -81,20 +81,20 @@ SynapseDeleteRoom() {
   }
   ValidateInput boolean "$migrate" || return 1
   if [[ "$migrate" == true ]]; then
-    local mxid="${options[mxid]}"
+    local mxid="${options[mxid]:-}"
     [[ -n "$mxid" ]] || {
       Read -r -p "New room user MXID: " mxid
     }
     PutArray body_params[new_room_user_id] "$mxid"
 
-    local room_name="${options[room_name]}"
+    local room_name="${options[room_name]:-}"
     [[ -n "$room_name" ]] || {
       Read -r -p "New room name: " room_name
     }
     ValidateInput text "$room_name" || return 1
     PutArray body_params[room_name] "$room_name"
 
-    local message="${options[message]}"
+    local message="${options[message]:-}"
     [[ -n "$message" ]] || {
       Read -r -p "New room message: " message
     }
@@ -125,13 +125,13 @@ SynapseDeleteRoom() {
 
   # get key values
   local -a keys=(delete_id)
-  [[ -z "${options[keys]}" ]] || {
+  [[ -z "${options[keys]:-}" ]] || {
     Explode ',' "${options[keys]}" keys
   }
   local -A values
   ProcessResponse response[body] keys values || return 1
 
   local output="${response[body]}"
-  FormatOutput "${options[format]}" keys values output || return 1
+  FormatOutput "${options[format]:-}" keys values output || return 1
   printf '%s\n' "$output"
 }

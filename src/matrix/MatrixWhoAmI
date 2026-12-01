@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copyright (C) 2021,2022,2023,2025 joe <joe@thisisjoes.site>
+# Copyright (C) 2021,2022,2023,2025,2026 joe <joe@thisisjoes.site>
 # SPDX-License-Identifier: GPL-3.0-only
 
 MatrixWhoAmI() {
@@ -42,13 +42,13 @@ MatrixWhoAmI() {
 
   # get key values
   local -a keys=(user_id)
-  [[ -z "${options[keys]}" ]] || {
+  [[ -z "${options[keys]:-}" ]] || {
     Explode ',' "${options[keys]}" keys
   }
   local -A values
   ProcessResponse response[body] keys values || return 1
 
   local output="${response[body]}"
-  FormatOutput "${options[format]}" keys values output || return 1
+  FormatOutput "${options[format]:-}" keys values output || return 1
   printf '%s\n' "$output"
 }

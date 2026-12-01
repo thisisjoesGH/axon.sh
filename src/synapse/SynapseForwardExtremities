@@ -1,12 +1,12 @@
 #!/bin/bash
-# Copyright (C) 2022-2023,2025,2026 joe <joe@thisisjoes.site>
+# Copyright (C) 2022,2023,2025,2026 joe <joe@thisisjoes.site>
 # SPDX-License-Identifier: GPL-3.0-only
 
 SynapseForwardExtremities() {
   Log debug "Got args '$*'"
 
   local -n __SynapseForwardExtremities_args="$1"
-  if [[ "${__SynapseForwardExtremities_args[0]}" == "delete" ]]; then
+  if [[ "${__SynapseForwardExtremities_args[0]:-}" == "delete" ]]; then
     ShiftArray __SynapseForwardExtremities_args || return 1
     SynapseDeleteForwardExtremities __SynapseForwardExtremities_args || return 1
     return 0
@@ -29,12 +29,11 @@ SynapseForwardExtremities() {
   local -A options
   ParseOptions __SynapseForwardExtremities_args options
   # ask for room ID or alias if not passed
-  [[ -n "${options[room]}" ]] || {
-    Read -r -p "Room ID or alias: " input_room
-    options[room]="$input_room"
-    Log debug "Room is '${options[room]}'"
+  local room="${options[room]:-}"
+  [[ -n "$room" ]] || {
+    Read -r -p "Room ID or alias: " room
   }
-  PutArray path_params[room_id_or_alias] "${options[room]}"
+  PutArray path_params[room_id_or_alias] "$room"
   Log debug "URL 'room_id_or_alias' path param set to '${path_params[room_id_or_alias]}'"
 
   SetPathParameters path_params api[path]
@@ -55,13 +54,13 @@ SynapseForwardExtremities() {
 
   # get key values
   local -a keys=(results count)
-  [[ -z "${options[keys]}" ]] || {
+  [[ -z "${options[keys]:-}" ]] || {
     Explode ',' "${options[keys]}" keys
   }
   local -A values
   ProcessResponse response[body] keys values || return 1
 
   local output="${response[body]}"
-  FormatOutput "${options[format]}" keys values output || return 1
+  FormatOutput "${options[format]:-}" keys values output || return 1
   printf '%s\n' "$output"
 }

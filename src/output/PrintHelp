@@ -1,10 +1,10 @@
 #!/bin/bash
-# Copyright (C) 2021,2022,2024,2025 joe <joe@thisisjoes.site>
+# Copyright (C) 2021,2022,2024,2025,2026 joe <joe@thisisjoes.site>
 # SPDX-License-Identifier: GPL-3.0-only
 
 PrintHelp() {
   local -n __PrintHelp_args="$1"
-  local subcommand="${__PrintHelp_args[0]}"
+  local subcommand="${__PrintHelp_args[0]:-}"
   case "$subcommand" in
     login)
       printf '%s\n' 'Usage: login [mxid=<admin user>] [password_file=<filepath>] [save_token=<boolean>]'
@@ -13,17 +13,22 @@ PrintHelp() {
       printf '%s\n' '    [mxid]          The matrix ID to login with. For example `@admin:example.org`.'
       printf '%s\n' '    [password_file] The path to a file containing the password to authenticate with.'
       printf '%s\n' '    [save_token]    Saves the access token retrieved from the server to the configuration file if set to `true`.'
-    ;;
+      ;;
     logout)
-      printf '%s\n' 'Logs out of the currently logged in account';;
+      printf '%s\n' 'Logs out of the currently logged in account'
+      ;;
     whoami)
-      printf '%s\n' 'Prints the MXID of the currently logged in account';;
+      printf '%s\n' 'Prints the MXID of the currently logged in account'
+      ;;
     version)
-      printf '%s\n' 'Prints the axon.sh version.';;
+      printf '%s\n' 'Prints the axon.sh version.'
+      ;;
     help)
-      printf '%s\n' '😭😭😭';;
+      printf '%s\n' '😭😭😭'
+      ;;
     exit)
-      printf '%s\n' 'Exits axon.sh.';;
+      printf '%s\n' 'Exits axon.sh.'
+      ;;
     server)
       printf '%s\n' 'Usage: server <subcommand> [verb] [<option>=<value> ...]'
       printf '%s\n' '  Subcommands:'
@@ -46,7 +51,7 @@ PrintHelp() {
       printf '%s\n' '        [delete]  Deletes the report with the given report ID.'
       printf '%s\n' '        Verb options:'
       printf '%s\n' '          [id] The report ID. Skips user prompt if passed.'
-    ;;
+      ;;
     destination)
       printf '%s\n' 'Usage: destination <subcommand> [<option>=<value> ...]'
       printf '%s\n' '  Subcommands:'
@@ -72,7 +77,7 @@ PrintHelp() {
       printf '%s\n' '    [destination] A homeserver name. For user `@joe:example.org`, `example.org` is the homeserver name.'
       printf '%s\n' '    [limit]       The maximum number of items to retrieve at once. If there are more total items than the limit set then the'
       printf '%s\n' '                  results will be paginated.'
-    ;;
+      ;;
     room)
       printf '%s\n' 'Usage: room <subcommand> [verb] [<option>=<value> ...]'
       printf '%s\n' '  Subcommands:'
@@ -149,7 +154,7 @@ PrintHelp() {
       printf '%s\n' '          [visibility] One of either `public` or `private`.'
       printf '%s\n' '      Shared options:'
       printf '%s\n' '        [room] A room alias or identifier.'
-    ;;
+      ;;
     user)
       printf '%s\n' 'Usage: user <subcommand> [verb] [<option>=<value> ...]'
       printf '%s\n' '  Subcommands:'
@@ -213,14 +218,14 @@ PrintHelp() {
       printf '%s\n' '          [burst_count]         The number of messages sent before the ratelimit is applied.'
       printf '%s\n' '      Shared options:'
       printf '%s\n' '        [user] The username whose ratelimit should be returned or manipulated.'
-    ;;
+      ;;
     config)
       printf '%s\n' 'Usage: config [key] [value]'
       printf '%s\n' '  Prints all configuration keys and their values when no arguments are given.'
       printf '%s\n' '  Optional arguments:'
       printf '%s\n' '    [key]   The name of a configuration option. If no value argument is given, prints the current value.'
       printf '%s\n' '    [value] The new value for the given configuration option.'
-    ;;
+      ;;
     '')
       printf '%s\n' 'Usage: <COMMAND> [SUBCOMMAND] [VERB] [<OPTION>=<VALUE> ...]'
       printf '%s\n' '  VERB must immediately follow a SUBCOMMAND.'
@@ -248,9 +253,9 @@ PrintHelp() {
       printf '\n'
       printf '%s\n' '    [keys]   The keys which should be returned in command output.'
       printf '%s\n' '             Valid keys for a command can be easily discovered by using the `pairs` output format.'
-    ;;
+      ;;
     *)
       Log error "Unknown subcommand '$subcommand'. Type 'help' with no options for a list of commands."
-    ;;
+      ;;
   esac
 }

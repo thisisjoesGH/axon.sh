@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copyright (C) 2022-2023,2025,2026 joe <joe@thisisjoes.site>
+# Copyright (C) 2022,2023,2025,2026 joe <joe@thisisjoes.site>
 # SPDX-License-Identifier: GPL-3.0-only
 
 SynapsePurgeHistoryStatus() {
@@ -22,11 +22,10 @@ SynapsePurgeHistoryStatus() {
   local -n __SynapsePurgeHistoryStatus_args="$1"
   local -A options
   ParseOptions __SynapsePurgeHistoryStatus_args options || return 1
-  local job_id="${options[id]}"
+  local job_id="${options[id]:-}"
   # ask for job ID if not passed
   [[ -n "$job_id" ]] || {
-    Read -r -p "Job ID: " input_job_id
-    job_id="$input_job_id"
+    Read -r -p "Job ID: " job_id
   }
   PutArray path_params[job_id] "$job_id"
   Log debug "URL 'job_id' path param set to '${path_params[job_id]}'"
@@ -49,7 +48,7 @@ SynapsePurgeHistoryStatus() {
 
   # get key values
   local -a keys=(status error)
-  [[ -z "${options[keys]}" ]] || {
+  [[ -z "${options[keys]:-}" ]] || {
     Explode ',' "${options[keys]}" keys
   }
   local -A values
@@ -59,6 +58,6 @@ SynapsePurgeHistoryStatus() {
   fi
 
   local output="${response[body]}"
-  FormatOutput "${options[format]}" keys values output || return 1
+  FormatOutput "${options[format]:-}" keys values output || return 1
   printf '%s\n' "$output"
 }

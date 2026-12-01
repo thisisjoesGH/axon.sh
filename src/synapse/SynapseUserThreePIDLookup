@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copyright (C) 2022-2023,2025,2026 joe <joe@thisisjoes.site>
+# Copyright (C) 2022,2023,2025,2026 joe <joe@thisisjoes.site>
 # SPDX-License-Identifier: GPL-3.0-only
 
 SynapseUserThreePIDLookup() {
@@ -24,12 +24,12 @@ SynapseUserThreePIDLookup() {
   ParseOptions __SynapseUserThreePIDLookup_args options || return 1
   # input
   # ask for medium if not passed
-  local medium="${options[medium]}"
+  local medium="${options[medium]:-}"
   [[ -n "$medium" ]] || {
     Read -r -p "Medium: " medium
   }
   # ask for address if not passed
-  local address="${options[address]}"
+  local address="${options[address]:-}"
   [[ -n "$address" ]] || {
     Read -r -p "Address: " address
   }
@@ -56,13 +56,13 @@ SynapseUserThreePIDLookup() {
 
   # get key values
   local -a keys=(user_id)
-  [[ -z "${options[keys]}" ]] || {
+  [[ -z "${options[keys]:-}" ]] || {
     Explode ',' "${options[keys]}" keys
   }
   local -A values
   ProcessResponse response[body] keys values || return 1
 
   local output="${response[body]}"
-  FormatOutput "${options[format]}" keys values output || return 1
+  FormatOutput "${options[format]:-}" keys values output || return 1
   printf '%s\n' "$output"
 }
