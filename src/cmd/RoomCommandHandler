@@ -5,7 +5,7 @@
 RoomCommandHandler() {
   Log debug "Got args '$*'"
   local -n __RoomCommandHandler_args="$1"
-  local subcommand="${__RoomCommandHandler_args[0]}"
+  local subcommand="${__RoomCommandHandler_args[0]:=}"
   ShiftArray __RoomCommandHandler_args
   Log debug "Testing '$subcommand'"
 

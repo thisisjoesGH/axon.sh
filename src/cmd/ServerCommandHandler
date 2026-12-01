@@ -5,7 +5,7 @@
 ServerCommandHandler() {
   Log debug "Got args '$*'"
   local -n __ServerCommandHandler_args="$1"
-  local subcommand="${__ServerCommandHandler_args[0]}"
+  local subcommand="${__ServerCommandHandler_args[0]:=}"
   ShiftArray __ServerCommandHandler_args
   Log debug "Testing '$subcommand'"
 

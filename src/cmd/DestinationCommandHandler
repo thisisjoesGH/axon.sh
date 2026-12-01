@@ -5,7 +5,7 @@
 DestinationCommandHandler() {
   Log debug "Got args '$*'"
   local -n __DestinationCommandHandler_args="$1"
-  local subcommand="${__DestinationCommandHandler_args[0]}"
+  local subcommand="${__DestinationCommandHandler_args[0]:=}"
   ShiftArray __DestinationCommandHandler_args
   Log debug "Testing '$subcommand'"
   case "$subcommand" in

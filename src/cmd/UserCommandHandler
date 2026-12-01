@@ -5,7 +5,7 @@
 UserCommandHandler() {
   Log debug "Got args '$*'"
   local -n __UserCommandHandler_args="$1"
-  local subcommand="${__UserCommandHandler_args[0]}"
+  local subcommand="${__UserCommandHandler_args[0]:=}"
   ShiftArray __UserCommandHandler_args
   Log debug "Testing '$subcommand'"
 
