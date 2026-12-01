@@ -59,7 +59,27 @@ SynapseRoomDetails() {
   }
 
   # get key values
-  local -a keys=(room_id room_type name avatar topic canonical_alias joined_members joined_local_members joined_local_devices version creator encryption federatable public join_rules guest_access history_visibility state_events forgotten)
+  local -a keys=(
+    room_id
+    room_type
+    name
+    avatar
+    topic
+    canonical_alias
+    joined_members
+    joined_local_members
+    joined_local_devices
+    version
+    creator
+    encryption
+    federatable
+    public
+    join_rules
+    guest_access
+    history_visibility
+    state_events
+    forgotten
+  )
   [[ -z "${options[keys]:-}" ]] || {
     Explode ',' "${options[keys]}" keys
   }
