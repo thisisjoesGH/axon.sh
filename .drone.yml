@@ -39,7 +39,7 @@ steps:
         - md5
         - sha256
       title: "${DRONE_TAG}"
-      prerelease: false
+      prerelease: true
 
 ---
 kind: pipeline
