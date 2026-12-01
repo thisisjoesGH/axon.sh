@@ -1,11 +1,11 @@
 #!/bin/bash
-# Copyright (C) 2022 joe <joe@thisisjoes.site>
+# Copyright (C) 2022,2026 joe <joe@thisisjoes.site>
 # SPDX-License-Identifier: GPL-3.0-only
 
 ModifyJSON() {
   Log debug "Got args '$*'"
 
-  if (( $# < 3)); then
+  if (($# != 3)); then
     Log error "Not enough parameters passed. Need 3, got $#"
     return 1
   fi
@@ -18,7 +18,7 @@ ModifyJSON() {
     Log debug "Trying filter '$filter'"
     local std_out=''
     local std_err=''
-    CatchStream std_out std_err jq -- "$filter" <<<"$json_object" || {
+    CatchStream std_out std_err jq -- "$filter" <<< "$json_object" || {
       Log error "Failed to modify JSON object. Bad filter or invalid object."
       Log debug "jq returned message '$std_err'"
       return 1
@@ -29,4 +29,3 @@ ModifyJSON() {
 
   __ModifyJSON_object="$json_object"
 }
-
