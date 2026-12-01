@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copyright (C) 2021,2022,2025 joe <joe@thisisjoes.site>
+# Copyright (C) 2021,2022,2025,2026 joe <joe@thisisjoes.site>
 # SPDX-License-Identifier: GPL-3.0-only
 
 Assert() {
@@ -13,8 +13,6 @@ Assert() {
       local -n variable="$1"
       local variable_name="${!variable}"
       Log debug "Variable name is '$variable_name'"
-      local value="$variable"
-      Log debug "Value is '$value'"
       local varbase="${variable_name%%\[*]}"
       Log debug "varbase is '$varbase'"
       local type declared='false'
@@ -41,8 +39,6 @@ Assert() {
     2)
       local variable_name="$1"
       Log debug "Variable name is '$variable_name'"
-      local value="${!variable_name}"
-      Log debug "Value is '$value'"
       local varbase="${variable_name%%\[*]}"
       local type
       GetType "$varbase" type
