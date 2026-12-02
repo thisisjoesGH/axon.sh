@@ -1,0 +1,30 @@
+#!/bin/bash
+# Copyright (C) 2026 joe <joe@thisisjoes.site>
+# SPDX-License-Identifier: GPL-3.0-only
+
+IsInArray() {
+  Log debug "Got args '$*'"
+  (($# == 2)) || {
+    Log fatal "Invalid number of arguments passed ($#), must pass 2."
+    exit 1
+  }
+
+  local needle="$1"
+  local -n __IsInArray_array="$2" || {
+    Log fatal "Empty or invalid reference."
+    exit 1
+  }
+
+  Assert "${!__IsInArray_array}" LIST
+
+  for element in "${__IsInArray_array[@]}"; do
+    Log trace "Comparing needle '$needle' to element '$element'."
+    if [[ "$element" == "$needle" ]]; then
+      Log debug "Found needle '$needle' in array '${!__IsInArray_array}'."
+      return 0
+    fi
+  done
+
+  Log debug "Could not find needle '$needle' in array '${!__IsInArray_array}'."
+  return 1
+}
