@@ -8,6 +8,7 @@ ReadEnvironment() {
     local IFS=:
     read -r -a env_config <<< "$AXON_CONFIG"
     unset IFS
+    local pair key value
     for pair in "${env_config[@]}"; do
       if [[ "$pair" =~ '=' ]]; then
         LogTerm debug "pair is '$pair'"
