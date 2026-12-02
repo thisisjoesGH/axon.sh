@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copyright (C) 2021-2024 joe <joe@thisisjoes.site>
+# Copyright (C) 2021,2022,2023,2024 joe <joe@thisisjoes.site>
 # SPDX-License-Identifier: GPL-3.0-only
 
 DefineMatrixEndpoints() {
@@ -18,7 +18,7 @@ DefineMatrixEndpoints() {
   )
 
   declare -Agr m_whoami_api=(
-	  [method]="GET"
+    [method]="GET"
     [path]="/_matrix/client/r0/account/whoami"
     [url_params]=""
     [body_params]=""
