@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copyright (C) 2024-2025 joe <joe@thisisjoes.site>
+# Copyright (C) 2024,2025,2026 joe <joe@thisisjoes.site>
 # SPDX-License-Identifier: GPL-3.0-only
 
 FormatOutput() {
@@ -23,11 +23,12 @@ FormatOutput() {
       __FormatOutput_output=''
       local key
       local padding
-      local max_key_length
+      local max_key_length='0'
       # find the longest output string for this array of keys and set padding to its length
       for key in "${__FormatOutput_keys[@]}"; do
-        local key_length="${#output_strings["$key"]}"
-        (( "${key_length:-0}" > "${max_key_length:-0}" )) && {
+        local output_string="${output_strings["$key"]:-}"
+        local key_length="${#output_string}"
+        (( "$key_length" > "$max_key_length" )) && {
           max_key_length="$key_length"
         }
         padding="$max_key_length"
