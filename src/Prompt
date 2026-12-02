@@ -15,7 +15,7 @@ Prompt() {
     local position
     FindUnmatchedQuotes "$user_input" position || {
       Log error "Unmatched quote in input at position '$position'."
-      local padding=$(( "${#prompt}" + "$position" ))
+      local padding=$(("${#prompt}" + "$position"))
       printf "%${padding}s\n" 'v'
       initial_text="$user_input"
       continue
@@ -23,7 +23,7 @@ Prompt() {
     initial_text=''
 
     [[ "${config[verbosity]^^}" == 'DEBUG' ]] && local debug='true'
-    readarray -t -d $'\0' ${debug:+-c 1 -C 'printf "DEBUG - input[%s] => %s\n"'} input < <(xargs -n1 printf '%s\0' <<< "$user_input" 2>/dev/null) || {
+    readarray -t -d $'\0' ${debug:+-c 1 -C 'printf "DEBUG - input[%s] => %s\n"'} input < <(xargs -n1 printf '%s\0' <<< "$user_input" 2> /dev/null) || {
       Log fatal "Failed while reading user input into array."
       exit 1
     }
