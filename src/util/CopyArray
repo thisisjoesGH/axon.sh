@@ -10,6 +10,14 @@ CopyArray() {
   Assert "${!__CopyArray_source_array}" LIST
   Assert "${!__CopyArray_new_array}" LIST
 
+  local source_type new_type
+  GetType "${!__CopyArray_source_array}" source_type
+  GetType "${!__CopyArray_new_array}" new_type
+  [[ "$source_type" == "$new_type" ]] || {
+    Log fatal "Cannot copy '${!__CopyArray_source_array}' ($source_type) to '${!__CopyArray_new_array}' ($new_type), types differ."
+    exit 1
+  }
+
   Log trace "Copying source array '$(for e in "${!__CopyArray_source_array[@]}"; do printf '[%s] => %s ' "$e" "${__CopyArray_source_array[$e]}"; done)'"
   local element
   for element in "${!__CopyArray_source_array[@]}"; do
