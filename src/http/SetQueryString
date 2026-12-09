@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copyright (C) 2023 joe <joe@thisisjoes.site>
+# Copyright (C) 2023,2026 joe <joe@thisisjoes.site>
 # SPDX-License-Identifier: GPL-3.0-only
 
 SetQueryString() {
@@ -11,14 +11,15 @@ SetQueryString() {
   local counter='0'
   local delimiter='?'
   local query_string
-  local encoded_param
+  local parameter
+  local encoded_parameter
   for param in "${!__SetQueryString_parameters[@]}"; do
     # use correct delimiter if there is more than 1 parameter
-    (( $counter >= 1 )) && delimiter="&"
-    encoded_param="$( EncodeUrl "${__SetQueryString_parameters[$param]}" )"
-    Log debug "Encoded parameter is '$encoded_param'"
-    query_string+="${delimiter}${param}=${encoded_param}"
-    (( counter++ ))
+    (($counter >= 1)) && delimiter="&"
+    encoded_parameter="$(EncodeUrl "${__SetQueryString_parameters[$parameter]}")"
+    Log debug "Encoded parameter is '$encoded_parameter'"
+    query_string+="${delimiter}${parameter}=${encoded_parameter}"
+    ((counter++))
   done
   Log debug "Query string is '$query_string'"
 

@@ -1,18 +1,19 @@
 #!/bin/bash
-# Copyright (C) 2023 joe <joe@thisisjoes.site>
+# Copyright (C) 2023,2026 joe <joe@thisisjoes.site>
 # SPDX-License-Identifier: GPL-3.0-only
 
 SetPathParameters() {
   local -n __SetPath_parameters="$1"
   local -n __SetPath_path="$2"
 
+  local parameter
   local parameter_name
   local parameter_value
   local encoded_parameter
-  for i in "${!__SetPath_parameters[@]}"; do
-    parameter_name="${i^^}"
+  for parameter in "${!__SetPath_parameters[@]}"; do
+    parameter_name="${parameter^^}"
     Log debug "Parameter name to match is '$parameter_name'"
-    parameter_value="${__SetPath_parameters[$i]}"
+    parameter_value="${__SetPath_parameters[$parameter]}"
     Log debug "Parameter value is '$parameter_value'"
     encoded_parameter="$(EncodeUrl "$parameter_value")"
     Log debug "Encoded parameter is '$encoded_parameter'"

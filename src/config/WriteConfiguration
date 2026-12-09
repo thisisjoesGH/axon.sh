@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copyright (C) 2021-2022,2025 joe <joe@thisisjoes.site>
+# Copyright (C) 2021,2022,2025,2026 joe <joe@thisisjoes.site>
 # SPDX-License-Identifier: GPL-3.0-only
 
 WriteConfiguration() {
@@ -26,6 +26,7 @@ WriteConfiguration() {
       Log info "Saving device ID to config file '${persistent_config[config_path]}/${persistent_config[config_file]}'"
     fi
   fi
+  local key
   for key in "${!persistent_config[@]}"; do
     printf '%s=%s\n' "$key" "${persistent_config[$key]}"
   done > "${persistent_config[config_path]}/${persistent_config[config_file]}"

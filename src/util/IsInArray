@@ -17,6 +17,7 @@ IsInArray() {
 
   Assert "${!__IsInArray_array}" LIST
 
+  local element
   for element in "${__IsInArray_array[@]}"; do
     Log trace "Comparing needle '$needle' to element '$element'."
     if [[ "$element" == "$needle" ]]; then

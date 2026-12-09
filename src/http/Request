@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copyright (C) 2021,2022,2023,2024,2025.2026 joe <joe@thisisjoes.site>
+# Copyright (C) 2021,2022,2023,2024,2025,2026 joe <joe@thisisjoes.site>
 # SPDX-License-Identifier: GPL-3.0-only
 
 Request() {
@@ -19,7 +19,8 @@ Request() {
   local port="${__Request_parameters[port]:-}"
 
   # check for required parameters
-  local required_parameters=('method' 'path')
+  local parameter
+  local -a required_parameters=('method' 'path')
   for parameter in "${required_parameters[@]}"; do
     Log debug "Checking parameter '$parameter', value '${!parameter}'"
     [[ "${!parameter}" ]] || {
@@ -43,6 +44,7 @@ Request() {
   Log info "Using method '$method' in request to '$uri'"
 
   # construct the header arg
+  local header
   local -a header_arg=()
   if [[ -n "${headers[*]}" ]]; then
     for header in "${!headers[@]}"; do
