@@ -99,6 +99,7 @@ steps:
 
   - name: "build axon"
     image: git.thisisjoes.site/joe/linac:latest
+    pull: always
     commands:
       - linac build axon.sh.build
 
