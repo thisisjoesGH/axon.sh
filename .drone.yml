@@ -94,7 +94,7 @@ steps:
     image: bats/bats
     pull: if-not-exists
     commands:
-      - apk --no-cache --update add jq curl
+      - apk --no-cache --update add jq curl grep coreutils
       - bats ./tests/functions
 
   - name: "build axon"
@@ -120,7 +120,7 @@ steps:
     environment:
       AXON_CONFIG: 'verbosity=debug:scheme=http:config_path=axon:log_level=none'
     commands:
-      - apk --no-cache --update add jq curl
+      - apk --no-cache --update add jq curl grep coreutils
       - bats --verbose-run --print-output-on-failure --show-output-of-passing-tests ./tests/commands
 
 volumes:
