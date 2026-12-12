@@ -127,3 +127,6 @@ steps:
 volumes:
   - name: data
     temp: {}
+
+image_pull_secrets:
+  - docker_config
