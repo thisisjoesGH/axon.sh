@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copyright (C) 2022,2025 joe <joe@thisisjoes.site>
+# Copyright (C) 2022,2025,2026 joe <joe@thisisjoes.site>
 # SPDX-License-Identifier: GPL-3.0-only
 
 GetType() {
@@ -8,9 +8,12 @@ GetType() {
   local var
   var="$(declare -p "$1" 2> /dev/null)"
   [[ -n "$var" ]] || {
-    Log warn "Cannot get type of undeclared variable."
+    Log warn "Undeclared variable."
   }
-  local -n __GetType_type="$2" || return 1
+  local -n __GetType_type="$2" || {
+    Log fatal "Empty or invalid reference."
+    exit 1
+  }
 
   local pattern
   pattern='^declare -n[^=]+=\"([^\"]+)\"$'
