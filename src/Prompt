@@ -23,6 +23,7 @@ Prompt() {
     initial_text=''
 
     [[ "${config[verbosity]^^}" == 'DEBUG' ]] && local debug='true'
+    local -a input
     readarray -t -d $'\0' ${debug:+-c 1 -C 'printf "DEBUG - input[%s] => %s\n"'} input < <(xargs -n1 printf '%s\0' <<< "$user_input" 2> /dev/null) || {
       Log fatal "Failed while reading user input into array."
       exit 1
