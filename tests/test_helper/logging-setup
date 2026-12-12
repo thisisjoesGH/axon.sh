@@ -1,0 +1,11 @@
+_logging_setup() {
+  load $PROJECT_ROOT/src/logging/LogTerm
+
+  Log() {
+    declare -A config
+    config[verbosity]='DEBUG'
+    LogTerm "$@"
+  }
+
+  export -f Log
+}

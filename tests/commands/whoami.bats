@@ -3,6 +3,8 @@
 setup() {
   load ../test_helper/common-setup
   _common_setup
+  load ../test_helper/logging-setup
+  _logging_setup
   PATH="$PROJECT_ROOT/build:$PATH"
 }
 
