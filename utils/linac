@@ -2,7 +2,7 @@
 # shellcheck disable=SC1090,SC2004
 projectName='LINAC'
 projectDescription='LINAC is not a compiler'
-projectVersion=0.12.2
+projectVersion=0.12.3
 projectAuthor='Joe <joe@thisisjoes.site>'
 projectLicense='GPLv3'
 Configure() {
@@ -420,7 +420,7 @@ MakeStub() {
   echo "$(<"$name"'.info')" >> "${config[build_path]}$name"
 }
 AppendEntrypoint() {
-  printf '\n%s\n' "$(<"${config[src_path]}"'__LINAC_Entrypoint')" >> "${config[build_path]}$name"
+  printf '\n%s\n' "$(grep -Ehv '^\s*#' "${config[src_path]}"'__LINAC_Entrypoint')" >> "${config[build_path]}$name"
 }
 WriteEntrypoint() {
   {
@@ -537,11 +537,7 @@ Main() {
 
 set -o pipefail
 
-#!/bin/bash
 __LINAC_Entrypoint() {
-  # All arguments passed to your program are available in this context.
-  # Call your program's 'Main' function here, or directly call any
-  # other functions.
   Main "$@"
 }
 __LINAC_Entrypoint "$@"
