@@ -1,7 +1,24 @@
 #!/bin/bash
+# Copyright (C) 2025,2026 joe <joe@thisisjoes.site>
+# SPDX-License-Identifier: GPL-3.0-only
 Read() {
+  Log debug "Got args '$*'"
   read "$@" 2> /dev/tty || {
-    Log debug "read returned non-zero exit code '$?'. Assuming Ctrl+D..."
-    CancelPrompt
+    local exit_code="$?"
+    Log debug "read returned non-zero exit code '$exit_code'."
+    case "$exit_code" in
+      1)
+        Log debug "Assuming Ctrl+D..."
+        CancelPrompt
+        ;;
+      2)
+        Log fatal "Invalid or malformed option."
+        exit 1
+        ;;
+      *)
+        Log debug "Did a timed prompt time out?"
+        return 1
+        ;;
+    esac
   }
 }
