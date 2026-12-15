@@ -1,0 +1,38 @@
+when:
+  event:
+    - tag
+
+steps:
+  - name: "Build Script"
+    image: docker.io/ubuntu
+    commands:
+      - chmod +x ./utils/linac
+      - mkdir build
+      - ./utils/linac build axon.sh.build
+      - mv build/axon.sh axon.sh
+
+  - name: "Sign Release Artifacts"
+    image: docker.io/plugins/gpgsign
+    settings:
+      key:
+        from_secret: gpg_key
+      passphrase:
+        from_secret: key_passphrase
+      files:
+        - axon.sh
+      detach_sign: true
+
+  - name: "Create Gitea Release"
+    image: docker.io/plugins/gitea-release
+    settings:
+      api_key:
+        from_secret: api_key
+      base_url: https://git.thisisjoes.site
+      files:
+        - axon.sh
+        - axon.sh.asc
+      checksum:
+        - md5
+        - sha256
+      title: "${CI_COMMIT_TAG}"
+      prerelease: true
