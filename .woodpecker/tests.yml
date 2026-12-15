@@ -6,8 +6,7 @@ steps:
   - name: "setup synapse"
     image: docker.io/matrixdotorg/synapse:latest
     volumes:
-      - name: data
-        path: /data
+      - data:/data
     environment:
       SECRET:
         from_secret: shared_secret
@@ -22,8 +21,7 @@ steps:
   - name: "synapse.thisisjoes.test"
     image: docker.io/matrixdotorg/synapse:latest
     volumes:
-      - name: data
-        path: /data
+      - data:/data
     environment:
       UID: 0
     detach: true
@@ -31,8 +29,7 @@ steps:
   - name: "create admin user"
     image: docker.io/matrixdotorg/synapse:latest
     volumes:
-      - name: data
-        path: /data
+      - data:/data
     environment:
       PASSWORD:
         from_secret: admin_password
@@ -72,10 +69,6 @@ steps:
     commands:
       - apk --no-cache --update add jq curl grep coreutils
       - bats --verbose-run --print-output-on-failure --show-output-of-passing-tests ./tests/commands
-
-volumes:
-  - name: data
-    temp: {}
 
 image_pull_secrets:
   - docker_config
