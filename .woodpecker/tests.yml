@@ -69,6 +69,3 @@ steps:
     commands:
       - apk --no-cache --update add jq curl grep coreutils
       - bats --verbose-run --print-output-on-failure --show-output-of-passing-tests ./tests/commands
-
-image_pull_secrets:
-  - docker_config
