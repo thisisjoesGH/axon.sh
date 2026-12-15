@@ -6,7 +6,7 @@ steps:
   - name: "setup synapse"
     image: docker.io/matrixdotorg/synapse:latest
     volumes:
-      - data:/data
+      - wp_${CI_COMMIT_SHA}_data:/data
     environment:
       SECRET:
         from_secret: shared_secret
@@ -21,7 +21,7 @@ steps:
   - name: "synapse.thisisjoes.test"
     image: docker.io/matrixdotorg/synapse:latest
     volumes:
-      - data:/data
+      - wp_${CI_COMMIT_SHA}_data:/data
     environment:
       UID: 0
     detach: true
@@ -29,7 +29,7 @@ steps:
   - name: "create admin user"
     image: docker.io/matrixdotorg/synapse:latest
     volumes:
-      - data:/data
+      - wp_${CI_COMMIT_SHA}_data:/data
     environment:
       PASSWORD:
         from_secret: admin_password
