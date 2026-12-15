@@ -8,7 +8,6 @@ trigger:
 steps:
   - name: "Build Script"
     image: docker.io/ubuntu
-    pull: if-not-exists
     commands:
       - chmod +x ./utils/linac
       - mkdir build
@@ -92,20 +91,18 @@ steps:
 
   - name: "run function tests"
     image: docker.io/bats/bats
-    pull: if-not-exists
     commands:
       - apk --no-cache --update add jq curl grep coreutils
       - bats ./tests/functions
 
   - name: "build axon"
     image: git.thisisjoes.site/joe/linac:latest
-    pull: always
+    pull: true
     commands:
       - linac build axon.sh.build
 
   - name: "login"
     image: registry.gitlab.com/gitlab-ci-utils/curl-jq@sha256:9f4348791233494a24ad24b3a426652b93b5483696a4af65a419b97f7a8c19be
-    pull: if-not-exists
     environment:
       PASSWORD:
         from_secret: admin_password
@@ -117,7 +114,6 @@ steps:
 
   - name: "run command tests"
     image: docker.io/bats/bats
-    pull: if-not-exists
     environment:
       AXON_CONFIG: 'verbosity=debug:scheme=http:config_path=axon:log_level=none'
     commands:
