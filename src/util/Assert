@@ -10,8 +10,7 @@ Assert() {
       exit 1
       ;;
     1)
-      local -n variable="$1"
-      local variable_name="${!variable}"
+      local variable_name="$1"
       Log debug "Variable name is '$variable_name'."
       local varbase="${variable_name%%\[*]}"
       Log debug "varbase is '$varbase'."
