@@ -76,6 +76,11 @@ setup() {
   run -1 Assert integer ARRAY
 }
 
+@test "errors on invalid array index" {
+  declare -a array
+  run -1 Assert array[key]
+}
+
 @test "returns true for ARRAY when desired type is LIST" {
   declare -a array
   Assert array LIST
@@ -94,4 +99,12 @@ setup() {
 @test "errors on invalid type" {
   declare variable
   run -1 Assert variable BOOL
+}
+
+@test "errors on zero parameters" {
+  run -1 Assert
+}
+
+@test "errors on too many parameters" {
+  run -1 Assert super califragilistic expialidocious
 }
