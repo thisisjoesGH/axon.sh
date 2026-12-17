@@ -13,7 +13,7 @@ ModifyJSON() {
   local json_object="$1"
   local -n __ModifyJSON_filter="$2"
   local -n __ModifyJSON_object="$3"
-
+  local filter
   for filter in "${__ModifyJSON_filter[@]}"; do
     Log debug "Trying filter '$filter'"
     local std_out=''

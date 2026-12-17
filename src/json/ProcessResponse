@@ -10,6 +10,7 @@ ProcessResponse() {
 
   ValidateJSON "$__ProcessResponse_body" || return 1
 
+  local key
   for key in "${__ProcessResponse_keys[@]}"; do
     Log debug "Trying key '$key'."
     local parts
@@ -19,6 +20,7 @@ ProcessResponse() {
     if (("${#parts[@]}" > 1)); then
       Log debug "Got multipart key selector."
       local arg=''
+      local part
       for part in "${parts[@]}"; do
         Log debug "Part is '$part'."
         if [[ "$part" == 'm' ]]; then
