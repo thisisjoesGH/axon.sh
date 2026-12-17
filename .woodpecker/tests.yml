@@ -40,9 +40,8 @@ steps:
       - register_new_matrix_user --admin --user admin --password "$PASSWORD" --shared-secret "$SECRET" 'http://synapse.thisisjoes.test:443'
 
   - name: "run function tests"
-    image: docker.io/bats/bats
+    image: git.thisisjoes.site/joe/batsplusplus@sha256:b90cdd89d0b445639737ff0631ece566ea4a90ec841afe8fcec768a0852789a8
     commands:
-      - apk --no-cache --update add jq curl grep coreutils
       - bats ./tests/functions
 
   - name: "build axon"
@@ -63,9 +62,8 @@ steps:
       - 'build/axon.sh login mxid="@admin:synapse.thisisjoes.test" password_file=passwd save_token=true'
 
   - name: "run command tests"
-    image: docker.io/bats/bats
+    image: git.thisisjoes.site/joe/batsplusplus@sha256:b90cdd89d0b445639737ff0631ece566ea4a90ec841afe8fcec768a0852789a8
     environment:
       AXON_CONFIG: 'verbosity=debug:scheme=http:config_path=axon:log_level=none'
     commands:
-      - apk --no-cache --update add jq curl grep coreutils
       - bats --verbose-run --print-output-on-failure --show-output-of-passing-tests ./tests/commands
