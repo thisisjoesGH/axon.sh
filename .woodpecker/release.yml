@@ -15,7 +15,7 @@ steps:
       - mv build/axon.sh axon.sh
 
   - name: "Sign Release Artifacts"
-    image: docker.io/plugins/gpgsign
+    image: docker.io/plugins/gpgsign@sha256:8c2b0747965ffcea191a7e3e2f3a18f15b368428b53e8a418e6e8615666a085d
     settings:
       key:
         from_secret: gpg_key
@@ -26,7 +26,7 @@ steps:
       detach_sign: true
 
   - name: "Create Gitea Release"
-    image: docker.io/plugins/gitea-release
+    image: docker.io/plugins/gitea-release@sha256:8c2b0747965ffcea191a7e3e2f3a18f15b368428b53e8a418e6e8615666a085d
     settings:
       api_key:
         from_secret: api_key
