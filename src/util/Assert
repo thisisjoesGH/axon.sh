@@ -23,8 +23,11 @@ Assert() {
           Log fatal "Invalid index for type 'ARRAY'."
           exit 1
         fi
-
-        if [[ -v "$variable_name" ]]; then
+        local index="${variable_name##$varbase}"
+        index="${index#\[}"
+        index="${index%\]}"
+        Log debug "Index is '$index'."
+        if [[ -v "${varbase}[${index}]" ]]; then
           declared='true'
         fi
       else
