@@ -4,7 +4,7 @@ when:
 
 steps:
   - name: "Build Script"
-    image: docker.io/ubuntu
+    image: docker.io/cicirello/gnu-on-alpine@sha256:a2c53aa3250d14b4a487cdaee28c30070676362bbc13ccaa3055313f1f3acc23
     commands:
       - chmod +x ./utils/linac
       - mkdir build

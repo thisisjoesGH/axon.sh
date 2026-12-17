@@ -7,7 +7,7 @@ trigger:
 
 steps:
   - name: "Build Script"
-    image: ubuntu
+    image: cicirello/gnu-on-alpine@sha256:a2c53aa3250d14b4a487cdaee28c30070676362bbc13ccaa3055313f1f3acc23
     pull: if-not-exists
     commands:
       - chmod +x ./utils/linac
