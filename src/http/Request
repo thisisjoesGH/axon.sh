@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 
 Request() {
-  Log debug "Got args '$*'"
+  Log debug "Got args '$*'."
   local -n __Request_parameters="$1"
   Assert __Request_parameters HASH
   local method="${__Request_parameters[method]}"
@@ -22,9 +22,9 @@ Request() {
   local parameter
   local -a required_parameters=('method' 'path')
   for parameter in "${required_parameters[@]}"; do
-    Log debug "Checking parameter '$parameter', value '${!parameter}'"
+    Log debug "Checking parameter '$parameter', value '${!parameter}'."
     [[ "${!parameter}" ]] || {
-      Log fatal "Missing required parameter '$parameter'"
+      Log fatal "Missing required parameter '$parameter'."
       exit 1
     }
   done
@@ -41,33 +41,33 @@ Request() {
 
   # construct the URI
   local uri="$scheme://$host:$port$path"
-  Log info "Using method '$method' in request to '$uri'"
+  Log info "Using method '$method' in request to '$uri'."
 
   # construct the header arg
   local header
   local -a header_arg=()
   if [[ -n "${headers[*]}" ]]; then
     for header in "${!headers[@]}"; do
-      Log debug "Got header name '$header', value '${headers[$header]}'"
+      Log debug "Got header name '$header', value '${headers[$header]}'."
       header_arg+=(--header "${header}: ${headers[$header]}")
     done
-    Log debug "Constructed header arg '${header_arg[*]}'"
+    Log debug "Constructed header arg '${header_arg[*]}'."
   fi
 
   # don't follow redirects unless asked to
   if [[ "$redirect" == 'true' ]]; then
-    Log info "Following redirects for this request"
+    Log info "Following redirects for this request."
     local redirect_arg="--location"
   else
-    Log debug "Not following redirects for this request"
+    Log debug "Not following redirects for this request."
   fi
 
   # don't use auth unless asked to
   if [[ "$auth" == 'true' ]]; then
-    Log debug "Sending authorization header for this request"
+    Log debug "Sending authorization header for this request."
     local auth_header="Authorization: Bearer ${config[admin_token]}"
   else
-    Log info "Not sending authorization header for this request"
+    Log info "Not sending authorization header for this request."
   fi
 
   local field_separator
@@ -103,7 +103,7 @@ Request() {
 
   local return_code="$?"
   if (("$return_code" > 0)); then
-    Log error "Curl failed with message '$std_err'"
+    Log error "Curl failed with message '$std_err'."
     return 1
   fi
 
@@ -127,7 +127,7 @@ Request() {
     exit 1
   }
 
-  Log info "Got HTTP status code '$status_code','${http_status_codes[$status_code]}' from '$host'"
+  Log info "Got HTTP status code '$status_code','${http_status_codes[$status_code]}' from '$host'."
   __Request_response[status]="$status_code"
   __Request_response[body]="$body"
   __Request_response[header_json]="$header_json"

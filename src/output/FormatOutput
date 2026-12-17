@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 
 FormatOutput() {
-  Log debug "Got args $*"
+  Log debug "Got args '$*'."
 
   local format="${1:-human}"
   format="${format^^}"
@@ -54,7 +54,7 @@ FormatOutput() {
       done
     ;;
     PLAIN)
-      Log debug "Formatting output as plaintext"
+      Log debug "Formatting output as plaintext."
       __FormatOutput_output=''
       local key
       for key in "${__FormatOutput_keys[@]}"; do

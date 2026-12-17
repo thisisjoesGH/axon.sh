@@ -3,10 +3,10 @@
 # SPDX-License-Identifier: GPL-3.0-only
 
 ModifyJSON() {
-  Log debug "Got args '$*'"
+  Log debug "Got args '$*'."
 
   if (($# != 3)); then
-    Log error "Not enough parameters passed. Need 3, got $#"
+    Log error "Not enough parameters passed. Need 3, got $#."
     return 1
   fi
 
@@ -20,11 +20,11 @@ ModifyJSON() {
     local std_err=''
     CatchStream std_out std_err jq -- "$filter" <<< "$json_object" || {
       Log error "Failed to modify JSON object. Bad filter or invalid object."
-      Log debug "jq returned message '$std_err'"
+      Log debug "jq returned message '$std_err'."
       return 1
     }
     json_object="$std_out"
-    Log debug "Applied filter"
+    Log debug "Applied filter."
   done
 
   __ModifyJSON_object="$json_object"

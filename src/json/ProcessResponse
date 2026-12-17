@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 
 ProcessResponse() {
-  Log debug "Got args $*"
+  Log debug "Got args '$*'."
   local -n __ProcessResponse_body="$1"
   local -n __ProcessResponse_keys="$2"
   local -n __ProcessResponse_values="$3"
@@ -11,7 +11,7 @@ ProcessResponse() {
   ValidateJSON "$__ProcessResponse_body" || return 1
 
   for key in "${__ProcessResponse_keys[@]}"; do
-    Log debug "Trying key '$key'"
+    Log debug "Trying key '$key'."
     local parts
     local IFS='.'
     read -r -a parts <<< "${key#.}"
@@ -52,6 +52,6 @@ ProcessResponse() {
     local value
     value="$(jq --raw-output --compact-output --exit-status -- ".$arg" <<< "$__ProcessResponse_body")"
     __ProcessResponse_values+=(["$key"]="$value")
-    Log debug "Got value '${__ProcessResponse_values[$key]}'"
+    Log debug "Got value '${__ProcessResponse_values[$key]}'."
   done
 }

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copyright (C) 2021-2022,2025 joe <joe@thisisjoes.site>
+# Copyright (C) 2021,2022,2025,2026 joe <joe@thisisjoes.site>
 # SPDX-License-Identifier: GPL-3.0-only
 
 CheckDependencies() {
@@ -10,12 +10,12 @@ CheckDependencies() {
     jq
   )
 
-  Log info "Checking for dependencies..."
+  Log info "Checking for required dependencies..."
   for dependency in "${dependencies[@]}"; do
-    if command -v "$dependency" >/dev/null 2>&1 ; then
-      Log info "Dependency satisfied: $dependency"
+    if command -v "$dependency" > /dev/null 2>&1; then
+      Log info "Dependency satisfied: '$dependency'."
     else
-      Log fatal "Dependency not satisfied: $dependency"
+      Log fatal "Dependency not satisfied: '$dependency'."
       exit 1
     fi
   done

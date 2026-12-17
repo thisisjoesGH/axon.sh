@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 
 GetType() {
-  Log debug "Got args '$*'"
+  Log debug "Got args '$*'."
 
   local var
   var="$(declare -p "$1" 2> /dev/null)"

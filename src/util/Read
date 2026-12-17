@@ -2,7 +2,7 @@
 # Copyright (C) 2025,2026 joe <joe@thisisjoes.site>
 # SPDX-License-Identifier: GPL-3.0-only
 Read() {
-  Log debug "Got args '$*'"
+  Log debug "Got args '$*'."
   read "$@" 2> /dev/tty || {
     local exit_code="$?"
     Log debug "read returned non-zero exit code '$exit_code'."

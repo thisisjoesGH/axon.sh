@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 
 MatrixServerVersion() {
-  Log debug "Got args '$*'"
+  Log debug "Got args '$*'."
 
   # copy api map to local map
   local -A api
@@ -18,7 +18,7 @@ MatrixServerVersion() {
     Read -r -p "Destination: " destination
   }
   ValidateInput host "$destination" || return 1
-  Log info "Getting server version for '$destination'"
+  Log info "Getting server version for '$destination'."
 
   local homeserver
   local host
@@ -27,12 +27,12 @@ MatrixServerVersion() {
     GetWellKnown "$destination" homeserver &&
       ParseServerName "$homeserver" host port
   } || {
-    Log info "Falling back to default S2S port"
+    Log info "Falling back to default S2S port."
     host="$destination"
     port="8448"
   }
 
-  Log debug "Got host '$host', port '$port', for homeserver '$homeserver'"
+  Log debug "Got host '$host', port '$port', for destination '$destination'."
 
   # set request parameters
   local -A params=(
