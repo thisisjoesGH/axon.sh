@@ -2,7 +2,7 @@
 # shellcheck disable=SC1090,SC2004
 projectName='LINAC'
 projectDescription='LINAC is not a compiler'
-projectVersion=0.12.3
+projectVersion=0.12.4
 projectAuthor='Joe <joe@thisisjoes.site>'
 projectLicense='GPLv3'
 Configure() {
@@ -288,8 +288,10 @@ BuildProject() {
   local files
   mapfile -t files < <(for i in "${paths[@]}"; do find "$i" -type f; done)
 
+  local number_of_files="${#files[*]}"
+  local digits="${#number_of_files}"
   local file_count
-  file_count="$(printf "%02d" "${#files[*]}")"
+  file_count="$(printf "%0${digits}d" "$number_of_files")"
   Log debug "File count is '$file_count'"
 
   option="${option#?}"
@@ -331,18 +333,17 @@ BuildProject() {
   Log debug "Args are '$args'"
   Log debug "Pattern is '$pattern'"
 
-    local file_counter
-    for ((i=0;i<"${#files[*]}";i++));do
-      file_counter="$(printf "%02d" "$(( $i + 1 ))")"
-      Log info "Building script from source file ($file_counter/$file_count) '${files[$i]}'"
-      grep "$args" "$pattern" -- "${files[$i]}" >> "${config[build_path]}""$name" ||
-        {
-          Log error "Encountered error while building script from source file ($file_counter/$file_count) '${files[$i]}'"
-          return 1
-        }
-    done
+  local file_counter
+  for ((i=0;i<"$number_of_files";i++));do
+    file_counter="$(printf "%0${digits}d" "$(( $i + 1 ))")"
+    Log info "Building script from source file ($file_counter/$file_count) '${files[$i]}'"
+    grep "$args" "$pattern" -- "${files[$i]}" >> "${config[build_path]}""$name" || {
+      Log error "Encountered error while building script from source file ($file_counter/$file_count) '${files[$i]}'"
+      return 1
+    }
+  done
 
-  if [[ ! "$is_submodule" == true ]]; then
+  if [[ "$is_submodule" != 'true' ]]; then
     Log info "Appending entrypoint..."
     AppendEntrypoint
   fi
