@@ -52,7 +52,7 @@ trigger:
 
 steps:
   - name: "setup synapse"
-    image: matrixdotorg/synapse:latest
+    image: matrixdotorg/synapse@sha256:7349ce7195d8154b9aa1ba683cbae695d94b8eae172819bd3b372b94f2eb0550
     volumes:
       - name: data
         path: /data
@@ -68,7 +68,7 @@ steps:
       - 'echo "serve_server_wellknown: true" >> /data/homeserver.yaml'
 
   - name: "synapse.thisisjoes.test"
-    image: matrixdotorg/synapse:latest
+    image: matrixdotorg/synapse@sha256:7349ce7195d8154b9aa1ba683cbae695d94b8eae172819bd3b372b94f2eb0550
     volumes:
       - name: data
         path: /data
@@ -77,7 +77,7 @@ steps:
     detach: true
 
   - name: "create admin user"
-    image: matrixdotorg/synapse:latest
+    image: matrixdotorg/synapse@sha256:7349ce7195d8154b9aa1ba683cbae695d94b8eae172819bd3b372b94f2eb0550
     volumes:
       - name: data
         path: /data
