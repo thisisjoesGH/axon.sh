@@ -11,14 +11,22 @@ ModifyJSON() {
   fi
 
   local json_object="$1"
-  local -n __ModifyJSON_filter="$2"
-  local -n __ModifyJSON_object="$3"
-  local filter
-  for filter in "${__ModifyJSON_filter[@]}"; do
-    Log debug "Trying filter '$filter'"
+  local -n __ModifyJSON_filter_array="$2" || {
+    Log fatal "Invalid or empty reference."
+    exit 1
+  }
+  local -n __ModifyJSON_object="$3" || {
+    Log fatal "Invalid or empty reference."
+    exit 1
+  }
+  Assert "${!__ModifyJSON_filter_array}" ARRAY
+
+  local __ModifyJSON_filter
+  for __ModifyJSON_filter in "${__ModifyJSON_filter_array[@]}"; do
+    Log debug "Trying filter '$__ModifyJSON_filter'."
     local std_out=''
     local std_err=''
-    CatchStream std_out std_err jq -- "$filter" <<< "$json_object" || {
+    CatchStream std_out std_err jq -- "$__ModifyJSON_filter" <<< "$json_object" || {
       Log error "Failed to modify JSON object. Bad filter or invalid object."
       Log debug "jq returned message '$std_err'."
       return 1
