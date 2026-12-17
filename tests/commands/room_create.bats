@@ -10,6 +10,5 @@ setup() {
 
 @test "creates room successfully" {
   run axon.sh room create name="Chinese Room" topic="thought experiments" preset="private" federate="false"
-  echo "$output" >&3
   assert_output --partial "Room ID: !"
 }
