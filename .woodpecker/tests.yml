@@ -42,7 +42,7 @@ steps:
   - name: "run function tests"
     image: git.thisisjoes.site/joe/batsplusplus@sha256:b90cdd89d0b445639737ff0631ece566ea4a90ec841afe8fcec768a0852789a8
     commands:
-      - bats ./tests/functions
+      - bats --print-output-on-failure ./tests/functions
 
   - name: "build axon"
     image: git.thisisjoes.site/joe/linac:latest
@@ -66,4 +66,4 @@ steps:
     environment:
       AXON_CONFIG: 'verbosity=debug:scheme=http:config_path=axon:log_level=none'
     commands:
-      - bats --verbose-run --print-output-on-failure --show-output-of-passing-tests ./tests/commands
+      - bats --print-output-on-failure ./tests/commands
