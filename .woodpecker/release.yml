@@ -5,6 +5,12 @@ when:
 depends_on:
   - tests
 
+clone:
+  git:
+    image: docker.io/woodpeckerci/plugin-git@sha256:b8d2401997be68ec25d62bd753fe5d30236e029fe007a5e823177e0e485ae205
+    settings:
+      lfs: false
+
 steps:
   - name: "Build Script"
     image: docker.io/cicirello/gnu-on-alpine@sha256:a2c53aa3250d14b4a487cdaee28c30070676362bbc13ccaa3055313f1f3acc23
